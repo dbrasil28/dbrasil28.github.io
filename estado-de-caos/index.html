@@ -63,7 +63,7 @@ h1{font-size:clamp(36px,5.2vw,56px);color:var(--rosa)}
 .chefes{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:34px}
 .chefes h3{color:var(--rosa)}
 .intro{font-size:20px;max-width:62ch;margin:0 0 26px}
-.intro b,.breve{color:var(--verde)}
+.intro b{color:var(--verde)}
 .tocar{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
 .tocar i{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:#ffd21c;border:4px solid var(--tinta);transition:transform .12s}
 .tocar i::after{content:"";position:absolute;left:27px;top:18px;border:solid transparent;border-width:16px 0 16px 24px;border-left-color:var(--tinta)}
@@ -118,7 +118,7 @@ footer p{flex:1 1 260px;font-size:16px}
   <p class="en">A mobile action game: you play as Juninho and fight zombie hordes and bosses across Brazil.</p>
   <a class="bt" href="#entrar"><span class="pt">Quero testar</span><span class="en">Join the test</span></a>
   <p class="min pt">Grátis, para Android 7 ou mais novo. Jogo violento, para maiores de 16 anos.</p>
-  <p class="min en">Free, for Android 7 or newer. Violent game, for mature players. The game is in Portuguese for now.</p>
+  <p class="min en">Free, for Android 7 or newer. Violent game, for mature players. The game is in Portuguese.</p>
  </div>
 </header>
 
@@ -191,12 +191,12 @@ footer p{flex:1 1 260px;font-size:16px}
   <figure><img loading="lazy" src="img/chefe_cartola.webp" alt=""><figcaption><h3>O Cartola</h3><p class="pt">Fase: Selva de Concreto</p><p class="en">Stage: Big city</p></figcaption></figure>
   <figure><img loading="lazy" src="img/chefe_influencer.webp" alt=""><figcaption><h3>A Influencer da Bet</h3><p class="pt">Fase: Torre do Banco</p><p class="en">Stage: Bank tower</p></figcaption></figure>
   <figure><img loading="lazy" src="img/chefe_banqueiro.webp" alt=""><figcaption><h3>O Banqueiro</h3><p class="pt">Fase: Torre do Banco</p><p class="en">Stage: Bank tower</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_deputado.webp" alt=""><figcaption><h3>O Deputado</h3><p class="pt">Fase: Esplanada dos Mistérios (em breve)</p><p class="en">Stage: Esplanada (coming soon)</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_deputado.webp" alt=""><figcaption><h3>O Deputado</h3><p class="pt">Fase: Esplanada dos Mistérios</p><p class="en">Stage: Esplanada</p></figcaption></figure>
  </div>
  <div class="final">
   <img loading="lazy" src="img/chefe_presidente.webp" alt="">
   <div><h3><span class="pt">O Presidente</span><span class="en">The President</span></h3>
-   <p class="pt">Chefão final. Fase: Esplanada dos Mistérios (em breve)</p><p class="en">Final boss. Stage: Esplanada (coming soon)</p></div>
+   <p class="pt">Chefão final. Fase: Esplanada dos Mistérios</p><p class="en">Final boss. Stage: Esplanada</p></div>
  </div>
 </section>
 
@@ -230,7 +230,7 @@ footer p{flex:1 1 260px;font-size:16px}
   document.documentElement.lang=l;
   document.title=l==='en'?'Test Brasil: Estado de Caos':'Teste o Brasil: Estado de Caos';
   bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
-  v.src=l==='en'?'trailer_ingles.mp4':'trailer_portugues.mp4';
+  v.src=l==='en'?'trailer_ingles.mp4?2':'trailer_portugues.mp4?2';
  };
  bts.forEach(b=>b.onclick=()=>troca(b.dataset.l));
  const p=new URLSearchParams(location.search).get('lang')||navigator.language||'pt';
