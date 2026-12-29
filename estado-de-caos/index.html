@@ -38,20 +38,16 @@ h2.v{background-image:url(img/painel_verde.webp);transform:rotate(1deg)}
 .topo .logo{width:100%;margin:0 0 30px -8px}
 h1{font-size:clamp(34px,4.2vw,48px);color:var(--rosa)}
 .topo p{font-size:19px;margin:14px 0 18px;max-width:50ch}
-.topo .como{font-size:20px;margin:14px 0 22px}
 .topo p.min{font-size:16px;margin:16px 0 0;color:#cfc8d4}
 .lingua{position:absolute;z-index:2;top:14px;right:max(16px,calc((100vw - 1140px)/2));display:flex;background:#141117;border-radius:4px}
-.lingua button,.aparelho button{font:700 18px Barlow,sans-serif;padding:0 18px;min-height:48px;border:0;background:none;color:#f4f1f6;cursor:pointer}
-.lingua button[aria-pressed=true],.aparelho button[aria-pressed=true]{background:var(--verde);color:var(--tinta)}
-.aparelho{display:none;width:max-content;max-width:100%;margin:0 0 26px;background:#2a2430}
-.aparelho button{font-size:22px;min-height:58px;padding:0 30px}
-.tem-ios .aparelho{display:flex}
-html:not(.tem-ios) .ios,html:not([data-ap=iphone]) .so-iphone,html[data-ap=iphone] .so-android{display:none!important}
+.lingua button{font:700 16px Barlow,sans-serif;min-width:48px;min-height:44px;border:0;background:none;color:#cfc8d4;cursor:pointer}
+.lingua button[aria-pressed=true]{color:var(--verde);text-decoration:underline;text-underline-offset:5px}
 
-.instalar{display:block;width:100%;max-width:760px;font-size:clamp(52px,14.5vw,104px);line-height:1;padding:.42em .2em .48em;white-space:nowrap}
-.topo .instalar{margin:18px 0 22px;font-size:clamp(52px,14.5vw,84px)}
-.como{font-size:22px;margin-top:20px;max-width:46ch}
-.como b{color:var(--verde)}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.passos li{color:var(--tinta);border:28px solid transparent;border-image:url(img/painel_papel.webp) 24 fill/28px stretch;padding:4px 14px 6px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.passos b.n{font:400 64px/1 Anton,Impact,sans-serif;color:#d3136f}
+.passos h3{font-size:27px}
+.passos .bt{margin:auto 0 0 -8px}
 .ajuda{margin-top:26px;max-width:70ch;color:#dcd6e0}
 .ajuda b{color:var(--verde)}
 
@@ -97,36 +93,30 @@ footer p{flex:1 1 260px;font-size:16px}
  .topo::after{inset:0 0 auto;height:min(58svh,480px);background:linear-gradient(0deg,#0c0a0e,#0c0a0e00 45%)}
  .topo .dentro{margin-top:-96px;width:auto;max-width:520px}
  .topo .logo{width:calc(100% + 16px);max-width:none;margin-bottom:22px}
- .dupla{grid-template-columns:minmax(0,1fr)}
+ .passos,.dupla{grid-template-columns:minmax(0,1fr)}
  .dupla video{max-width:340px;margin:auto}
  .cartas,.chefes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .modos,.final{grid-template-columns:minmax(0,1fr)}
  .modos article{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px}
  .modos h3{font-size:28px}
  .final{margin-top:40px}
+ .topo .dentro .bt{display:block;font-size:28px;padding-block:22px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="topo faixa">
- <div class="lingua" role="group" aria-label="Idioma / Language"><button id="lg-pt" data-l="pt-BR">Português</button><button id="lg-en" data-l="en">English</button></div>
+ <div class="lingua" role="group" aria-label="Idioma / Language"><button id="lg-pt" data-l="pt-BR">PT</button><button id="lg-en" data-l="en">EN</button></div>
  <img class="arte" src="img/soco2.webp" alt="">
  <div class="dentro">
   <img class="logo" src="img/logo.webp" width="1080" height="500" alt="Brasil: Estado de Caos">
   <h1><span class="pt">O Brasil inteiro virou zumbi. Menos o Juninho.</span><span class="en">All of Brazil turned into zombies. Except Juninho.</span></h1>
- <div class="so-android">
-  <a class="bt instalar" target="_blank" rel="noopener" href="https://accounts.google.com/ServiceLogin?passive=true&amp;continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fmuvuca-games-testers"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
- </div>
- <div class="so-iphone">
-  <a class="bt instalar ios-bt" target="_blank" rel="noopener"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
-  <p class="como pt">O jogo abre no TestFlight, o aplicativo da Apple para testes. Se você ainda não tem, ele pede para instalar.</p>
-  <p class="como en">The game opens in TestFlight, Apple's app for testing. If you don't have it yet, you'll be asked to install it.</p>
- </div>
   <p class="pt">O Presidente de duas cabeças apareceu na TV e transformou o povo numa horda. Para chegar até ele, o Juninho atravessa o país na porrada, da praia à favela, da estrada à cidade grande, e em cada lugar encontra inimigos, chefões e armas diferentes.</p><p class="pt">São mais de 20 habilidades tiradas da vida do brasileiro, que evoluem e se combinam de um jeito novo a cada partida. Tem relíquias com superpoderes, um chefão mais difícil que o outro e um Modo Horda para ver até onde você aguenta.</p>
   <p class="en">The two-headed President went on TV and turned the people into a horde. To reach him, Juninho fights his way across the country, from the beach to the favela, from the highway to the big city, and every place has different enemies, bosses and weapons.</p><p class="en">There are more than 20 abilities taken from everyday Brazilian life, and they evolve and combine in a new way every run. There are relics with superpowers, bosses that keep getting harder and a Horde Mode to see how long you can last.</p>
-  <p class="min pt">Grátis para Android<span class="ios"> e iPhone</span>. Jogo violento, para maiores de 16 anos.</p>
-  <p class="min en">Free for Android<span class="ios"> and iPhone</span>. Violent game, for mature players. The game is in Portuguese.</p>
+  <a class="bt" href="#entrar"><span class="pt">Quero jogar</span><span class="en">I want to play</span></a>
+  <p class="min pt">Grátis para Android. Jogo violento, para maiores de 16 anos.</p>
+  <p class="min en">Free for Android. Violent game, for mature players. The game is in Portuguese.</p>
  </div>
 </header>
 
@@ -189,18 +179,22 @@ footer p{flex:1 1 260px;font-size:16px}
 
 <section class="faixa" id="entrar">
  <h2><span class="pt">Como jogar agora</span><span class="en">How to play now</span></h2>
- <p class="intro pt">O jogo ainda não foi lançado, mas você já pode baixar.</p><p class="intro en">The game has not launched yet, but you can already get it.</p>
- <div class="aparelho" role="group" aria-label="Celular / Phone"><button data-a="android">Android</button><button data-a="iphone">iPhone</button></div>
- <div class="so-android">
-  <a class="bt instalar" target="_blank" rel="noopener" href="https://accounts.google.com/ServiceLogin?passive=true&amp;continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fmuvuca-games-testers"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
- </div>
- <div class="so-iphone">
-  <a class="bt instalar ios-bt" target="_blank" rel="noopener"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
-  <p class="como pt">O jogo abre no TestFlight, o aplicativo da Apple para testes. Se você ainda não tem, ele pede para instalar.</p>
-  <p class="como en">The game opens in TestFlight, Apple's app for testing. If you don't have it yet, you'll be asked to install it.</p>
- </div>
- <p class="ajuda so-android pt"><b>Já entrou no grupo?</b> <a href="https://play.google.com/apps/testing/br.estadodecaos.jogo" target="_blank" rel="noopener">Instale pela Play Store</a>. Use no navegador a mesma conta da Play Store. Se acabou de entrar no grupo, espere alguns minutos e tente de novo. O jogo tem cerca de 500 MB, então use o Wi-Fi. Ninguém do grupo vê o seu <span style="white-space:nowrap">e-mail</span>, só quem faz o jogo.</p>
- <p class="ajuda so-android en"><b>Already in the group?</b> <a href="https://play.google.com/apps/testing/br.estadodecaos.jogo" target="_blank" rel="noopener">Install from the Play Store</a>. Use the same account in your browser and your Play Store. If you just joined the group, wait a few minutes and try again. The game is about 500 MB, so use Wi-Fi. Other members can't see your email, only the developer can.</p>
+ <p class="intro pt">O jogo ainda não foi lançado, mas você já pode baixar pela Play Store. São três passos.</p><p class="intro en">The game has not launched yet, but you can already get it from the Play Store. It takes three steps.</p>
+ <ol class="passos">
+  <li><b class="n">1</b><h3><span class="pt">Entre no grupo</span><span class="en">Join the group</span></h3>
+   <p class="pt">Use a mesma conta Google da sua Play Store. É o grupo que libera o jogo para você. Ninguém do grupo vê o seu <span style="white-space:nowrap">e-mail</span>, só quem faz o jogo.</p>
+   <p class="en">Use the same Google account as your Play Store. The group is what unlocks the game for you. Other members can't see your email, only the developer can.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://groups.google.com/g/muvuca-games-testers"><span class="pt">Entrar no grupo</span><span class="en">Join the group</span></a></li>
+  <li><b class="n">2</b><h3><span class="pt">Aceite o convite</span><span class="en">Accept the invite</span></h3>
+   <p class="pt">Abra a página do Google e toque no botão para aceitar.</p><p class="en">Open the Google page and tap the button to accept.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/br.estadodecaos.jogo"><span class="pt">Aceitar o convite</span><span class="en">Accept the invite</span></a></li>
+  <li><b class="n">3</b><h3><span class="pt">Baixe o jogo</span><span class="en">Get the game</span></h3>
+   <p class="pt">Ele instala pela Play Store, como qualquer outro. São cerca de 500 MB, então use o Wi-Fi.</p>
+   <p class="en">It installs from the Play Store like any other game. It's about 500 MB, so use Wi-Fi.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=br.estadodecaos.jogo"><span class="pt">Baixar o jogo</span><span class="en">Get the game</span></a></li>
+ </ol>
+ <p class="ajuda pt"><b>Não abriu?</b> Confira se a conta do navegador é a mesma da Play Store. Se você acabou de entrar no grupo, espere alguns minutos e tente de novo. Se abriu esta página dentro de outro aplicativo, abra no Chrome.</p>
+ <p class="ajuda en"><b>Not working?</b> Check that your browser and your Play Store use the same account. If you just joined the group, wait a few minutes and try again. If you opened this page inside another app, open it in Chrome.</p>
 </section>
 
 <section class="faixa pedido">
@@ -232,15 +226,6 @@ footer p{flex:1 1 260px;font-size:16px}
  bts.forEach(b=>b.onclick=()=>troca(b.dataset.l));
  const p=new URLSearchParams(location.search).get('lang')||navigator.language||'pt';
  troca(p.toLowerCase().startsWith('pt')?'pt-BR':'en');
-}
-{
- // Link publico do TestFlight. Vazio: a pagina mostra so o Android. Preenchido: aparece a escolha Android / iPhone.
- const IPHONE='';
- const h=document.documentElement,bs=[...document.querySelectorAll('.aparelho button')];
- const ap=a=>{h.dataset.ap=a;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a))};
- bs.forEach(b=>b.onclick=()=>ap(b.dataset.a));
- if(IPHONE){h.classList.add('tem-ios');document.querySelectorAll('.ios-bt').forEach(x=>x.href=IPHONE)}
- ap(IPHONE&&/iPhone|iPad|iPod/.test(navigator.userAgent)?'iphone':'android');
 }
 </script>
 </body>
