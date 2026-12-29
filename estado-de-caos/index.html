@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teste o Brasil: Estado de Caos</title>
-<meta name="description" content="Jogo de ação contra hordas, feito no Brasil. Entre no teste fechado para Android: é grátis. / Brazilian horde survival game. Join the free Android closed test.">
-<meta property="og:title" content="Brasil: Estado de Caos | Teste no Android">
-<meta property="og:description" content="Entre no teste fechado. É grátis. / Join the free closed test.">
+<title>Brasil: Estado de Caos</title>
+<meta name="description" content="O Brasil inteiro virou zumbi. Menos o Juninho. Jogo de ação contra hordas para Android, grátis. / All of Brazil turned into zombies. Except Juninho. Free horde action game for Android.">
+<meta property="og:title" content="Brasil: Estado de Caos">
+<meta property="og:description" content="O Brasil inteiro virou zumbi. Menos o Juninho. / All of Brazil turned into zombies. Except Juninho.">
 <meta property="og:url" content="https://dbrasil28.github.io/estado-de-caos/"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://dbrasil28.github.io/estado-de-caos/img/compartilhar.jpg">
 <link rel="icon" href="img/icone.webp">
@@ -34,10 +34,10 @@ h2.v{background-image:url(img/painel_verde.webp);transform:rotate(1deg)}
 .topo{position:relative;min-height:min(100svh,860px);display:grid;align-items:center;overflow:hidden;background:#0c0a0e}
 .topo .arte{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;object-position:50% 16%}
 .topo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0a0e 42%,#0c0a0e00 66%)}
-.topo .dentro{position:relative;z-index:1;width:min(500px,100%)}
+.topo .dentro{position:relative;z-index:1;width:min(520px,100%)}
 .topo .logo{width:100%;margin:0 0 30px -8px}
-h1{font-size:clamp(36px,5.2vw,56px);color:var(--rosa)}
-.topo p{font-size:20px;margin:14px 0 22px;max-width:40ch}
+h1{font-size:clamp(34px,4.2vw,48px);color:var(--rosa)}
+.topo p{font-size:19px;margin:14px 0 18px;max-width:50ch}
 .topo p.min{font-size:16px;margin:16px 0 0;color:#cfc8d4}
 .lingua{position:absolute;z-index:2;top:14px;right:max(16px,calc((100vw - 1140px)/2));display:flex;background:#141117;border-radius:4px}
 .lingua button{font:700 16px Barlow,sans-serif;min-width:48px;min-height:44px;border:0;background:none;color:#cfc8d4;cursor:pointer}
@@ -84,8 +84,6 @@ dialog button{position:absolute;right:0;top:-54px;z-index:1;width:52px;height:52
 .telas img{flex:0 0 clamp(180px,18.6%,230px);width:0;aspect-ratio:9/16;scroll-snap-align:start}
 
 .pedido{background:#1e1a23}
-.pedido ul{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.pedido h3{font-size:25px;color:var(--rosa);margin-bottom:6px}
 footer{background:#fdf6ec;color:var(--tinta);display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-block:22px!important}
 footer img{width:120px}
 footer p{flex:1 1 260px;font-size:16px}
@@ -95,7 +93,7 @@ footer p{flex:1 1 260px;font-size:16px}
  .topo::after{inset:0 0 auto;height:min(58svh,480px);background:linear-gradient(0deg,#0c0a0e,#0c0a0e00 45%)}
  .topo .dentro{margin-top:-96px;width:auto;max-width:520px}
  .topo .logo{width:calc(100% + 16px);max-width:none;margin-bottom:22px}
- .passos,.pedido ul,.dupla{grid-template-columns:minmax(0,1fr)}
+ .passos,.dupla{grid-template-columns:minmax(0,1fr)}
  .dupla video{max-width:340px;margin:auto}
  .cartas,.chefes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .modos,.final{grid-template-columns:minmax(0,1fr)}
@@ -113,66 +111,44 @@ footer p{flex:1 1 260px;font-size:16px}
  <img class="arte" src="img/soco.webp" alt="">
  <div class="dentro">
   <img class="logo" src="img/logo.webp" width="1080" height="500" alt="Brasil: Estado de Caos">
-  <h1><span class="pt">Teste fechado para Android</span><span class="en">Android closed test</span></h1>
-  <p class="pt">Jogo de ação para celular: você controla o Juninho e enfrenta hordas de zumbis e chefões pelo Brasil.</p>
-  <p class="en">A mobile action game: you play as Juninho and fight zombie hordes and bosses across Brazil.</p>
-  <a class="bt" href="#entrar"><span class="pt">Quero testar</span><span class="en">Join the test</span></a>
-  <p class="min pt">Grátis, para Android 7 ou mais novo. Jogo violento, para maiores de 16 anos.</p>
-  <p class="min en">Free, for Android 7 or newer. Violent game, for mature players. The game is in Portuguese.</p>
+  <h1><span class="pt">O Brasil inteiro virou zumbi. Menos o Juninho.</span><span class="en">All of Brazil turned into zombies. Except Juninho.</span></h1>
+  <p class="pt">O Presidente de duas cabeças apareceu na TV e transformou o povo numa horda. Para chegar até ele, o Juninho atravessa o país na porrada, da praia à favela, da estrada à cidade grande, e em cada lugar encontra inimigos, chefões e armas diferentes.</p><p class="pt">São mais de 20 habilidades tiradas da vida do brasileiro, que evoluem e se combinam de um jeito novo a cada partida. Tem relíquias com superpoderes, um chefão mais difícil que o outro e um Modo Horda para ver até onde você aguenta.</p>
+  <p class="en">The two-headed President went on TV and turned the people into a horde. To reach him, Juninho fights his way across the country, from the beach to the favela, from the highway to the big city, and every place has different enemies, bosses and weapons.</p><p class="en">There are more than 20 abilities taken from everyday Brazilian life, and they evolve and combine in a new way every run. There are relics with superpowers, bosses that keep getting harder and a Horde Mode to see how long you can last.</p>
+  <a class="bt" href="#entrar"><span class="pt">Quero jogar</span><span class="en">I want to play</span></a>
+  <p class="min pt">Grátis para Android. Jogo violento, para maiores de 16 anos.</p>
+  <p class="min en">Free for Android. Violent game, for mature players. The game is in Portuguese.</p>
  </div>
 </header>
 
 <main>
-<section class="faixa" id="entrar">
- <h2><span class="pt">Como entrar</span><span class="en">How to join</span></h2>
- <ol class="passos">
-  <li><b class="n">1</b><h3><span class="pt">Entre no grupo</span><span class="en">Join the group</span></h3>
-   <p class="pt">É ele que libera o seu acesso. Use a mesma conta Google da sua Play Store. Ninguém do grupo vê o seu <span style="white-space:nowrap">e-mail</span>, só quem faz o jogo.</p>
-   <p class="en">This unlocks your access. Use the same Google account as your Play Store. Other members can't see your email, only the developer can.</p>
-   <a class="bt" target="_blank" rel="noopener" href="https://groups.google.com/g/muvuca-games-testers"><span class="pt">Entrar no grupo</span><span class="en">Join the group</span></a></li>
-  <li><b class="n">2</b><h3><span class="pt">Aceite o teste</span><span class="en">Accept the test</span></h3>
-   <p class="pt">Abra a página do Google e toque no botão para virar testador.</p>
-   <p class="en">Open the Google page and tap the button to become a tester.</p>
-   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/br.estadodecaos.jogo"><span class="pt">Aceitar o teste</span><span class="en">Accept the test</span></a></li>
-  <li><b class="n">3</b><h3><span class="pt">Baixe o jogo</span><span class="en">Get the game</span></h3>
-   <p class="pt">Ele instala pela Play Store, como qualquer outro. São cerca de 500 MB: use o Wi-Fi.</p>
-   <p class="en">It installs from the Play Store like any other game. It's about 500 MB, so use Wi-Fi.</p>
-   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=br.estadodecaos.jogo"><span class="pt">Baixar o jogo</span><span class="en">Get the game</span></a></li>
- </ol>
- <p class="ajuda pt"><b>Não abriu?</b> Confira se a conta do navegador é a mesma da Play Store. Se você acabou de entrar no grupo, espere alguns minutos e tente de novo. Se abriu esta página dentro de outro aplicativo, abra no Chrome.</p>
- <p class="ajuda en"><b>Not working?</b> Check that your browser and your Play Store use the same account. If you just joined the group, wait a few minutes and try again. If you opened this page inside another app, open it in Chrome.</p>
-</section>
-
 <section class="faixa dupla">
  <video id="trailer" controls playsinline preload="none" poster="img/trailer_capa.webp"></video>
  <div>
   <h2 class="v"><span class="pt">O jogo</span><span class="en">The game</span></h2>
-  <div class="pt"><p>Os ataques são automáticos: você move o Juninho com um dedo e desvia da horda. Ao subir de nível, escolhe uma habilidade nova ou melhora uma que já tem.</p><p>Cada fase é um lugar diferente, com inimigos e chefões próprios.</p></div>
-  <div class="en"><p>Attacks are automatic: you move Juninho with one finger and dodge the horde. When you level up, you pick a new ability or upgrade one you already have.</p><p>Each stage is a different place, with its own enemies and bosses.</p></div>
+  <div class="pt"><p>Você move o Juninho com um dedo e ele ataca sozinho. O seu trabalho é desviar da horda, que não para de crescer, e escolher as armas. A cada nível você pega uma habilidade nova ou melhora uma que já tem, e por isso nenhuma partida sai igual à outra.</p><p>O caminho passa pela orla, pela favela, pela estrada e pela cidade grande, até chegar ao Presidente.</p></div>
+  <div class="en"><p>You move Juninho with one finger and he attacks on his own. Your job is to dodge the horde, which never stops growing, and to choose the weapons. At every level you pick a new ability or upgrade one you already have, so no two runs are the same.</p><p>The road goes through the beachfront, the favela, the highway and the big city, all the way to the President.</p></div>
  </div>
 </section>
 
 <section class="faixa">
- <h2 class="v"><span class="pt">Dois modos de jogo</span><span class="en">Two game modes</span></h2>
+ <h2 class="v"><span class="pt">Modos de jogo</span><span class="en">Game modes</span></h2>
  <div class="modos">
   <article><img loading="lazy" src="img/jogo_estrada.webp" alt=""><div><h3><span class="pt">Modo História</span><span class="en">Story Mode</span></h3>
-   <p class="pt">Você avança fase por fase e enfrenta os chefões de cada lugar. Vencer uma fase abre a próxima.</p>
-   <p class="en">You go stage by stage and fight the bosses of each place. Beating a stage unlocks the next one.</p></div></article>
+   <p class="pt">Atravesse o país atrás do Presidente. Cada fase é um lugar diferente, com os seus inimigos e os seus chefões.</p><p class="en">Cross the country to hunt down the President. Every stage is a different place, with its own enemies and bosses.</p></div></article>
   <article><img loading="lazy" src="img/jogo_horda.webp" alt=""><div><h3><span class="pt">Modo Horda</span><span class="en">Horde Mode</span></h3>
-   <p class="pt">Você escolhe um mapa e tenta sobreviver o máximo de tempo, com a horda cada vez maior. Os mapas abrem conforme você avança na História.</p>
-   <p class="en">You pick a map and try to survive as long as you can while the horde keeps growing. Maps unlock as you progress in Story Mode.</p></div></article>
+   <p class="pt">Escolha um mapa e veja quanto tempo você aguenta. A horda aumenta a cada minuto e o seu recorde fica guardado.</p><p class="en">Pick a map and see how long you can last. The horde grows every minute and your best time is saved.</p></div></article>
  </div>
 </section>
 
 <section class="faixa">
- <h2><span class="pt">Habilidades</span><span class="en">Abilities</span></h2>
- <p class="intro pt">O jogo tem <b>mais de 20 habilidades</b>. Estas são 4 delas. Toque na imagem para ver o vídeo.</p>
- <p class="intro en">The game has <b>more than 20 abilities</b>. These are 4 of them. Tap a picture to watch the video.</p>
+ <h2><span class="pt">Mais de 20 habilidades</span><span class="en">More than 20 abilities</span></h2>
+ <p class="intro pt">As fases trazem habilidades novas, e muitas evoluem para uma versão mais forte. Aqui vão quatro delas em vídeo. As outras você descobre jogando.</p>
+ <p class="intro en">New stages bring new abilities, and many of them evolve into a stronger version. Here are four of them on video. You will find the others as you play.</p>
  <div class="cartas">
-  <figure><button class="tocar" type="button" data-v="video/caramelo.mp4" aria-label="Cachorro Caramelo: ver o vídeo / watch the video"><img loading="lazy" src="img/caramelo.webp" alt=""><i></i></button><figcaption><h3>Cachorro Caramelo</h3><p class="pt">O vira-lata corre, morde dois e volta.</p><p class="en">A stray dog runs out, bites two enemies and comes back.</p></figcaption></figure>
-  <figure><button class="tocar" type="button" data-v="video/chinelo.mp4" aria-label="Chinelo Voador: ver o vídeo / watch the video"><img loading="lazy" src="img/chinelo.webp" alt=""><i></i></button><figcaption><h3>Chinelo Voador</h3><p class="pt">Rajada em linha reta na direção da horda.</p><p class="en">Throws flip-flops in a straight line at the horde.</p></figcaption></figure>
-  <figure><button class="tocar" type="button" data-v="video/mototaxi.mp4" aria-label="Mototáxi Amigo: ver o vídeo / watch the video"><img loading="lazy" src="img/mototaxi.webp" alt=""><i></i></button><figcaption><h3>Mototáxi Amigo</h3><p class="pt">A buzina toca e a moto rasga a viela.</p><p class="en">A horn sounds and a motorbike runs through the horde.</p></figcaption></figure>
-  <figure><button class="tocar" type="button" data-v="video/boleto.mp4" aria-label="Boleto Atrasado: ver o vídeo / watch the video"><img loading="lazy" src="img/boleto.webp" alt=""><i></i></button><figcaption><h3>Boleto Atrasado</h3><p class="pt">Boletos giram em volta e cobram de quem encosta.</p><p class="en">Overdue bills circle around you and hurt whoever touches them.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/caramelo.mp4" aria-label="Cachorro Caramelo: ver o vídeo / watch the video"><img loading="lazy" src="img/caramelo.webp" alt=""><i></i></button><figcaption><h3>Cachorro Caramelo</h3><p class="pt">O vira-lata corre até a horda, morde e volta para o seu lado.</p><p class="en">The stray dog runs at the horde, bites and comes back to your side.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/chinelo.mp4" aria-label="Chinelo Voador: ver o vídeo / watch the video"><img loading="lazy" src="img/chinelo.webp" alt=""><i></i></button><figcaption><h3>Chinelo Voador</h3><p class="pt">O Juninho atira chinelos em quem está na frente.</p><p class="en">Juninho throws flip-flops at whoever is in front of him.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/mototaxi.mp4" aria-label="Mototáxi Amigo: ver o vídeo / watch the video"><img loading="lazy" src="img/mototaxi.webp" alt=""><i></i></button><figcaption><h3>Mototáxi Amigo</h3><p class="pt">A moto passa buzinando e atropela quem está no caminho.</p><p class="en">A motorbike taxi honks its way through and runs over anyone in its path.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/boleto.mp4" aria-label="Boleto Atrasado: ver o vídeo / watch the video"><img loading="lazy" src="img/boleto.webp" alt=""><i></i></button><figcaption><h3>Boleto Atrasado</h3><p class="pt">Os boletos giram em volta do Juninho e machucam quem encosta.</p><p class="en">Overdue bills spin around Juninho and hurt whoever touches them.</p></figcaption></figure>
  </div>
  <div class="telas" tabindex="0" role="group" aria-label="Imagens do jogo / Screenshots">
   <img loading="lazy" src="img/jogo_orla.webp" alt=""><img loading="lazy" src="img/jogo_favela.webp" alt=""><img loading="lazy" src="img/jogo_estrada.webp" alt=""><img loading="lazy" src="img/jogo_selva.webp" alt=""><img loading="lazy" src="img/jogo_torre.webp" alt="">
@@ -181,33 +157,49 @@ footer p{flex:1 1 260px;font-size:16px}
 
 <section class="faixa">
  <h2><span class="pt">Os chefões</span><span class="en">The bosses</span></h2>
+ <p class="intro pt">Eles mandam em cada pedaço do país e são todos parceiros do Presidente.</p><p class="intro en">Each of them runs a piece of the country, and all of them are partners of the President.</p>
  <div class="cartas chefes">
-  <figure><img loading="lazy" src="img/monstrao.webp" alt=""><figcaption><h3>Monstrão</h3><p class="pt">Fase: Orla do Desespero</p><p class="en">Stage: Beachfront</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_dj.webp" alt=""><figcaption><h3>DJ Pancadão</h3><p class="pt">Fase: Subida do Morro</p><p class="en">Stage: Favela</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_faccao.webp" alt=""><figcaption><h3>Chefe da Facção</h3><p class="pt">Fase: Subida do Morro</p><p class="en">Stage: Favela</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_pedagio.webp" alt=""><figcaption><h3>Dono do Pedágio</h3><p class="pt">Fase: A Estrada Sem Volta</p><p class="en">Stage: Highway</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_greve2.webp" alt=""><figcaption><h3>Chefe da Greve</h3><p class="pt">Fase: A Estrada Sem Volta</p><p class="en">Stage: Highway</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_capinha.webp" alt=""><figcaption><h3>O Rei da Capinha</h3><p class="pt">Fase: Selva de Concreto</p><p class="en">Stage: Big city</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_cartola.webp" alt=""><figcaption><h3>O Cartola</h3><p class="pt">Fase: Selva de Concreto</p><p class="en">Stage: Big city</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_influencer.webp" alt=""><figcaption><h3>A Influencer da Bet</h3><p class="pt">Fase: Torre do Banco</p><p class="en">Stage: Bank tower</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_banqueiro.webp" alt=""><figcaption><h3>O Banqueiro</h3><p class="pt">Fase: Torre do Banco</p><p class="en">Stage: Bank tower</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chefe_deputado.webp" alt=""><figcaption><h3>O Deputado</h3><p class="pt">Fase: Esplanada dos Mistérios</p><p class="en">Stage: Esplanada</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/monstrao.webp" alt=""><figcaption><h3>Monstrão</h3><p class="pt">O fisiculturista que manda na orla. Vem para cima com o ombro, rola anilha e arremessa carro.</p><p class="en">The bodybuilder who runs the beachfront. He charges with his shoulder, rolls weight plates and throws cars.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_dj.webp" alt=""><figcaption><h3>DJ Pancadão</h3><p class="pt">Comanda o baile do morro. O grave do som dele derruba quem está perto.</p><p class="en">He runs the party on the hill. The bass from his speakers knocks down anyone nearby.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_faccao.webp" alt=""><figcaption><h3>Chefe da Facção</h3><p class="pt">O dono do morro. Luta com duas metralhadoras e chama reforço pelo rádio.</p><p class="en">The gang leader who owns the hill. He fights with two machine guns and calls for backup on the radio.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_pedagio.webp" alt=""><figcaption><h3>Dono do Pedágio</h3><p class="pt">Cobra de quem passa pela estrada. Bate com a cancela, joga cones e pula em cima de você.</p><p class="en">The toll booth owner. He hits you with the barrier, throws traffic cones and jumps on top of you.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_greve2.webp" alt=""><figcaption><h3>Chefe da Greve</h3><p class="pt">O caminhoneiro que fechou a estrada. Atira latas de cerveja e atropela com a barriga.</p><p class="en">The trucker on strike who shut down the highway. He throws beer cans and runs you over with his belly.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_capinha.webp" alt=""><figcaption><h3>O Rei da Capinha</h3><p class="pt">Domina o comércio do centro. Ataca com o pau de selfie e atira capinhas de celular.</p><p class="en">The phone case king of downtown. He attacks with a selfie stick and throws phone cases.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_cartola.webp" alt=""><figcaption><h3>O Cartola</h3><p class="pt">O dono do futebol. Joga a rede do gol em você, dá carrinho e chuta a bola.</p><p class="en">The man who owns football. He throws the goal net at you, slide tackles and kicks the ball.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_influencer.webp" alt=""><figcaption><h3>A Influencer da Bet</h3><p class="pt">Vive de vender aposta. Abre uma roleta no chão e atira fichas.</p><p class="en">She makes a living selling online betting. She opens a roulette wheel on the floor and throws chips.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_banqueiro.webp" alt=""><figcaption><h3>O Banqueiro</h3><p class="pt">Fica no último andar da torre. Abre buracos no chão e atropela com a cadeira de diretor.</p><p class="en">The banker on the top floor of the tower. He opens holes in the floor and runs you over with his office chair.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_deputado.webp" alt=""><figcaption><h3>O Deputado</h3><p class="pt">Guarda a porta do Presidente. Ataca com pizza, tapete e dinheiro público.</p><p class="en">The congressman who guards the President's door. He attacks with pizza, a carpet and public money.</p></figcaption></figure>
  </div>
  <div class="final">
   <img loading="lazy" src="img/chefe_presidente.webp" alt="">
   <div><h3><span class="pt">O Presidente</span><span class="en">The President</span></h3>
-   <p class="pt">Chefão final. Fase: Esplanada dos Mistérios</p><p class="en">Final boss. Stage: Esplanada</p></div>
+   <p class="pt">O chefão final. Ele tem um corpo e duas cabeças, uma de direita e outra de esquerda. Foi ele quem transformou o povo em zumbi pela TV, e todos os outros chefões trabalham com ele.</p><p class="pt">Na luta, ele bate com a faixa presidencial, esmaga com o aperto de mão e crava uma caneta do tamanho dele no chão. Quando erra, as duas cabeças brigam entre si, e essa é a sua hora de bater. No final, ele se divide em dois e você enfrenta os dois ao mesmo tempo.</p><p class="en">The final boss. He has one body and two heads, one right-wing and one left-wing. He is the one who turned the people into zombies through the TV, and all the other bosses work with him.</p><p class="en">In the fight, he hits you with the presidential sash, crushes you with a handshake and stabs the ground with a pen as tall as he is. When he misses, the two heads fight each other, and that is your chance to hit him. In the end he splits in two and you face both at once.</p></div>
  </div>
 </section>
 
+<section class="faixa" id="entrar">
+ <h2><span class="pt">Como jogar agora</span><span class="en">How to play now</span></h2>
+ <p class="intro pt">O jogo ainda não foi lançado, mas você já pode baixar pela Play Store. São três passos.</p><p class="intro en">The game has not launched yet, but you can already get it from the Play Store. It takes three steps.</p>
+ <ol class="passos">
+  <li><b class="n">1</b><h3><span class="pt">Entre no grupo</span><span class="en">Join the group</span></h3>
+   <p class="pt">Use a mesma conta Google da sua Play Store. É o grupo que libera o jogo para você. Ninguém do grupo vê o seu <span style="white-space:nowrap">e-mail</span>, só quem faz o jogo.</p>
+   <p class="en">Use the same Google account as your Play Store. The group is what unlocks the game for you. Other members can't see your email, only the developer can.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://groups.google.com/g/muvuca-games-testers"><span class="pt">Entrar no grupo</span><span class="en">Join the group</span></a></li>
+  <li><b class="n">2</b><h3><span class="pt">Aceite o convite</span><span class="en">Accept the invite</span></h3>
+   <p class="pt">Abra a página do Google e toque no botão para aceitar.</p><p class="en">Open the Google page and tap the button to accept.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/br.estadodecaos.jogo"><span class="pt">Aceitar o convite</span><span class="en">Accept the invite</span></a></li>
+  <li><b class="n">3</b><h3><span class="pt">Baixe o jogo</span><span class="en">Get the game</span></h3>
+   <p class="pt">Ele instala pela Play Store, como qualquer outro. São cerca de 500 MB, então use o Wi-Fi.</p>
+   <p class="en">It installs from the Play Store like any other game. It's about 500 MB, so use Wi-Fi.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=br.estadodecaos.jogo"><span class="pt">Baixar o jogo</span><span class="en">Get the game</span></a></li>
+ </ol>
+ <p class="ajuda pt"><b>Não abriu?</b> Confira se a conta do navegador é a mesma da Play Store. Se você acabou de entrar no grupo, espere alguns minutos e tente de novo. Se abriu esta página dentro de outro aplicativo, abra no Chrome.</p>
+ <p class="ajuda en"><b>Not working?</b> Check that your browser and your Play Store use the same account. If you just joined the group, wait a few minutes and try again. If you opened this page inside another app, open it in Chrome.</p>
+</section>
+
 <section class="faixa pedido">
- <h2 class="v"><span class="pt">Como você ajuda</span><span class="en">How you help</span></h2>
- <ul>
-  <li><h3><span class="pt">Fique 14 dias</span><span class="en">Stay for 14 days</span></h3><p class="pt">O Google só libera o lançamento com gente testando 14 dias seguidos. Não saia do teste antes disso.</p><p class="en">Google only allows a launch after 14 days in a row of testing. Please don't leave the test before that.</p></li>
-  <li><h3><span class="pt">Jogue mais de uma vez</span><span class="en">Play more than once</span></h3><p class="pt">Jogue em dias diferentes e instale as atualizações.</p><p class="en">Play on different days and install the updates.</p></li>
-  <li><h3><span class="pt">Conte o que achou</span><span class="en">Tell us what you think</span></h3><p class="pt">Na página do jogo na Play Store, deixe o seu comentário. No teste ele é privado: só quem faz o jogo lê.</p><p class="en">Leave feedback on the game's Play Store page. During the test it's private: only the developer reads it.</p></li>
- </ul>
- <a class="bt" href="#entrar"><span class="pt">Quero testar</span><span class="en">Join the test</span></a>
+ <h2 class="v"><span class="pt">Ajude no lançamento</span><span class="en">Help us launch</span></h2>
+ <p class="intro pt">O Google só libera o lançamento depois de 14 dias seguidos com gente testando. Fique no teste esse tempo, jogue em dias diferentes e conte o que achou na página do jogo na Play Store. Só nós lemos o seu comentário.</p><p class="intro en">Google only allows the launch after 14 days in a row of people testing. Stay in the test for that long, play on different days and tell us what you think on the game's Play Store page. Only we can read your comment.</p>
 </section>
 </main>
 
@@ -228,7 +220,6 @@ footer p{flex:1 1 260px;font-size:16px}
  const bts=[...document.querySelectorAll('.lingua button')],v=document.getElementById('trailer');
  const troca=l=>{
   document.documentElement.lang=l;
-  document.title=l==='en'?'Test Brasil: Estado de Caos':'Teste o Brasil: Estado de Caos';
   bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   v.src=l==='en'?'trailer_ingles.mp4?2':'trailer_portugues.mp4?2';
  };
