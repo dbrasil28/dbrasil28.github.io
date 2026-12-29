@@ -60,8 +60,26 @@ h1{font-size:clamp(36px,5.2vw,56px);color:var(--rosa)}
 .cartas img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
 .cartas figcaption{padding-top:12px}
 .cartas h3{font-size:25px;color:var(--verde)}
-.chefes{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}
+.chefes{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:34px}
 .chefes h3{color:var(--rosa)}
+.intro{font-size:20px;max-width:62ch;margin:0 0 26px}
+.intro b,.breve{color:var(--verde)}
+.tocar{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.tocar i{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:#ffd21c;border:4px solid var(--tinta);transition:transform .12s}
+.tocar i::after{content:"";position:absolute;left:27px;top:18px;border:solid transparent;border-width:16px 0 16px 24px;border-left-color:var(--tinta)}
+.tocar:hover i{transform:scale(1.1)}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto;overflow:visible}
+dialog::backdrop{background:#0b090dee}
+dialog video{height:min(84svh,calc(92vw*16/9));width:auto;aspect-ratio:9/16;background:#000}
+dialog button{position:absolute;right:0;top:-54px;z-index:1;width:52px;height:52px;border:0;background:#141117;color:#fff;font:700 30px/1 Barlow,sans-serif;cursor:pointer}
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.modos article{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:start}
+.modos img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.modos h3{font-size:32px;color:var(--rosa);margin-bottom:10px}
+.final{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:56px}
+.final img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.final h3{font-size:clamp(44px,7vw,84px);color:var(--rosa);margin-bottom:14px}
+.final p{font-size:21px;max-width:40ch;margin-bottom:14px}
 .telas{display:flex;gap:14px;overflow-x:auto;margin-top:44px;padding-bottom:10px;scroll-snap-type:x proximity}
 .telas img{flex:0 0 clamp(180px,18.6%,230px);width:0;aspect-ratio:9/16;scroll-snap-align:start}
 
@@ -79,8 +97,11 @@ footer p{flex:1 1 260px;font-size:16px}
  .topo .logo{width:calc(100% + 16px);max-width:none;margin-bottom:22px}
  .passos,.pedido ul,.dupla{grid-template-columns:minmax(0,1fr)}
  .dupla video{max-width:340px;margin:auto}
- .cartas{grid-template-columns:repeat(2,minmax(0,1fr))}
- .chefes figure:last-child{grid-column:1/-1}
+ .cartas,.chefes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modos,.final{grid-template-columns:minmax(0,1fr)}
+ .modos article{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px}
+ .modos h3{font-size:28px}
+ .final{margin-top:40px}
  .topo .dentro .bt{display:block;font-size:28px;padding-block:22px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -132,12 +153,26 @@ footer p{flex:1 1 260px;font-size:16px}
 </section>
 
 <section class="faixa">
+ <h2 class="v"><span class="pt">Dois modos de jogo</span><span class="en">Two game modes</span></h2>
+ <div class="modos">
+  <article><img loading="lazy" src="img/jogo_estrada.webp" alt=""><div><h3><span class="pt">Modo História</span><span class="en">Story Mode</span></h3>
+   <p class="pt">Atravesse o país fase por fase, da Orla do Desespero à Torre do Banco. Cada lugar tem a sua horda, os seus chefões e habilidades que só aparecem ali.</p>
+   <p class="en">Cross the country stage by stage, from the beachfront to the bank tower. Every place has its own horde, its own bosses and abilities you only find there.</p></div></article>
+  <article><img loading="lazy" src="img/jogo_horda.webp" alt=""><div><h3><span class="pt">Modo Horda</span><span class="en">Horde Mode</span></h3>
+   <p class="pt">Aguente o máximo que der e bata o seu recorde. No Sambódromo, sobreviva 15 minutos no meio do Carnaval. Nos mapas que você já venceu na História, não tem saída: o chefão volta cada vez mais forte.</p>
+   <p class="en">Last as long as you can and beat your own record. In the Sambódromo, survive 15 minutes in the middle of Carnival. On maps you have beaten in Story Mode there is no way out: the boss keeps coming back stronger.</p></div></article>
+ </div>
+</section>
+
+<section class="faixa">
  <h2><span class="pt">Vale tudo na briga</span><span class="en">Anything is a weapon</span></h2>
+ <p class="intro pt">Aqui estão só 4. <b>São mais de 20 habilidades</b>, e muitas delas evoluem para uma versão bem mais forte. Toque numa imagem para ver a habilidade em ação.</p>
+ <p class="intro en">These are just 4 of them. <b>There are more than 20 abilities</b>, and many evolve into a much stronger version. Tap a picture to see it in action.</p>
  <div class="cartas">
-  <figure><img loading="lazy" src="img/caramelo.webp" alt=""><figcaption><h3>Cachorro Caramelo</h3><p class="pt">O vira-lata morde por você.</p><p class="en">Brazil's favorite stray bites for you.</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/chinelo.webp" alt=""><figcaption><h3>Chinelo Voador</h3><p class="pt">A arma que toda mãe conhece.</p><p class="en">The flying flip-flop, every mom's weapon.</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/mototaxi.webp" alt=""><figcaption><h3>Mototáxi Amigo</h3><p class="pt">Assobiou, ele atropela.</p><p class="en">Whistle and he runs them over.</p></figcaption></figure>
-  <figure><img loading="lazy" src="img/boleto.webp" alt=""><figcaption><h3>Boleto Atrasado</h3><p class="pt">Gira em volta de você e cobra de quem encosta.</p><p class="en">Overdue bills circle you and charge whoever gets close.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/caramelo.mp4" aria-label="Cachorro Caramelo: ver o vídeo / watch the video"><img loading="lazy" src="img/caramelo.webp" alt=""><i></i></button><figcaption><h3>Cachorro Caramelo</h3><p class="pt">O vira-lata morde por você.</p><p class="en">Brazil's favorite stray bites for you.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/chinelo.mp4" aria-label="Chinelo Voador: ver o vídeo / watch the video"><img loading="lazy" src="img/chinelo.webp" alt=""><i></i></button><figcaption><h3>Chinelo Voador</h3><p class="pt">A arma que toda mãe conhece.</p><p class="en">The flying flip-flop, every mom's weapon.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/mototaxi.mp4" aria-label="Mototáxi Amigo: ver o vídeo / watch the video"><img loading="lazy" src="img/mototaxi.webp" alt=""><i></i></button><figcaption><h3>Mototáxi Amigo</h3><p class="pt">Assobiou, ele atropela.</p><p class="en">Whistle and he runs them over.</p></figcaption></figure>
+  <figure><button class="tocar" type="button" data-v="video/boleto.mp4" aria-label="Boleto Atrasado: ver o vídeo / watch the video"><img loading="lazy" src="img/boleto.webp" alt=""><i></i></button><figcaption><h3>Boleto Atrasado</h3><p class="pt">Gira em volta de você e cobra de quem encosta.</p><p class="en">Overdue bills circle you and charge whoever gets close.</p></figcaption></figure>
  </div>
  <div class="telas" tabindex="0" role="group" aria-label="Imagens do jogo / Screenshots">
   <img loading="lazy" src="img/jogo_orla.webp" alt=""><img loading="lazy" src="img/jogo_favela.webp" alt=""><img loading="lazy" src="img/jogo_estrada.webp" alt=""><img loading="lazy" src="img/jogo_selva.webp" alt=""><img loading="lazy" src="img/jogo_torre.webp" alt="">
@@ -156,6 +191,13 @@ footer p{flex:1 1 260px;font-size:16px}
   <figure><img loading="lazy" src="img/chefe_cartola.webp" alt=""><figcaption><h3>O Cartola</h3><p class="pt">No campo dele, a regra é dele.</p><p class="en">His field, his rules.</p></figcaption></figure>
   <figure><img loading="lazy" src="img/chefe_influencer.webp" alt=""><figcaption><h3>A Influencer da Bet</h3><p class="pt">Gira a roleta. Você perde.</p><p class="en">She spins the wheel. You lose.</p></figcaption></figure>
   <figure><img loading="lazy" src="img/chefe_banqueiro.webp" alt=""><figcaption><h3>O Banqueiro</h3><p class="pt">O último andar é dele. E o seu dinheiro também.</p><p class="en">The top floor is his. So is your money.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_deputado.webp" alt=""><figcaption><h3>O Deputado</h3><p class="pt"><b class="breve">Em breve.</b> Com ele, tudo acaba em pizza.</p><p class="en"><b class="breve">Coming soon.</b> With him, every scandal ends in pizza.</p></figcaption></figure>
+ </div>
+ <div class="final">
+  <img loading="lazy" src="img/chefe_presidente.webp" alt="">
+  <div><h3><span class="pt">O Presidente</span><span class="en">The President</span></h3>
+   <p class="pt"><b>O chefão final.</b> Duas cabeças que se odeiam, um corpo só e o mesmo sorriso. Todos os outros chefões são parceiros dele.</p><p class="en"><b>The final boss.</b> Two heads that hate each other, one body and the same smile. Every other boss is a partner of his.</p>
+   <p class="pt breve">Em breve, na Esplanada dos Mistérios. A fase ainda não está no teste.</p><p class="en breve">Coming soon, in the last stage. It isn't in the test yet.</p></div>
  </div>
 </section>
 
@@ -175,7 +217,14 @@ footer p{flex:1 1 260px;font-size:16px}
  <p class="pt">Um jogo da Muvuca Games. Sátira: nomes, pessoas e lugares são fictícios. <a href="https://sites.google.com/view/estado-de-caos-privacidade">Política de privacidade</a></p>
  <p class="en">A game by Muvuca Games. Satire: all names, people and places are fictional. <a href="https://sites.google.com/view/estado-de-caos-privacidade">Privacy policy</a></p>
 </footer>
+<dialog id="filme" aria-label="Vídeo da habilidade / Ability video"><button type="button" aria-label="Fechar / Close">×</button><video controls playsinline></video></dialog>
 <script>
+{
+ const d=document.getElementById('filme'),f=d.querySelector('video');
+ document.querySelectorAll('.tocar').forEach(b=>b.onclick=()=>{document.getElementById('trailer').pause();f.src=b.dataset.v;d.showModal();f.play().catch(()=>{})});
+ d.onclick=e=>{if(e.target===d||e.target.closest('button'))d.close()};
+ d.onclose=()=>{f.pause();f.removeAttribute('src');f.load()};
+}
 {
  const bts=[...document.querySelectorAll('.lingua button')],v=document.getElementById('trailer');
  const troca=l=>{
