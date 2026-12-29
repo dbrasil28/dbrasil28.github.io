@@ -39,9 +39,6 @@ h2.v{background-image:url(img/painel_verde.webp);transform:rotate(1deg)}
 h1{font-size:clamp(34px,4.2vw,48px);color:var(--rosa)}
 .topo p{font-size:19px;margin:14px 0 18px;max-width:50ch}
 .topo .como{font-size:20px;margin:14px 0 22px}
-html:not([data-entrou]) .depois,html[data-entrou] .antes{display:none}
-.grupo{font-size:clamp(40px,11.4vw,84px)!important}
-.topo .grupo{font-size:clamp(40px,11.4vw,64px)!important}
 .topo p.min{font-size:16px;margin:16px 0 0;color:#cfc8d4}
 .lingua{position:absolute;z-index:2;top:14px;right:max(16px,calc((100vw - 1140px)/2));display:flex;background:#141117;border-radius:4px}
 .lingua button,.aparelho button{font:700 18px Barlow,sans-serif;padding:0 18px;min-height:48px;border:0;background:none;color:#f4f1f6;cursor:pointer}
@@ -52,7 +49,7 @@ html:not([data-entrou]) .depois,html[data-entrou] .antes{display:none}
 html:not(.tem-ios) .ios,html:not([data-ap=iphone]) .so-iphone,html[data-ap=iphone] .so-android{display:none!important}
 
 .instalar{display:block;width:100%;max-width:760px;font-size:clamp(52px,14.5vw,104px);line-height:1;padding:.42em .2em .48em;white-space:nowrap}
-.topo .instalar{margin-top:18px;font-size:clamp(52px,14.5vw,84px)}
+.topo .instalar{margin:18px 0 22px;font-size:clamp(52px,14.5vw,84px)}
 .como{font-size:22px;margin-top:20px;max-width:46ch}
 .como b{color:var(--verde)}
 .ajuda{margin-top:26px;max-width:70ch;color:#dcd6e0}
@@ -118,15 +115,8 @@ footer p{flex:1 1 260px;font-size:16px}
  <div class="dentro">
   <img class="logo" src="img/logo.webp" width="1080" height="500" alt="Brasil: Estado de Caos">
   <h1><span class="pt">O Brasil inteiro virou zumbi. Menos o Juninho.</span><span class="en">All of Brazil turned into zombies. Except Juninho.</span></h1>
- <div class="so-android antes">
-  <a class="bt instalar grupo" target="_blank" rel="noopener" href="https://groups.google.com/g/muvuca-games-testers"><span class="pt">1. Entre no grupo</span><span class="en">1. Join the group</span></a>
-  <p class="como pt">Toque em <b>Participar do grupo</b> e, na mesma tela, em <b>INSTALE AQUI</b>.</p>
-  <p class="como en">Tap <b>Join group</b>, then <b>INSTALL HERE</b> on the same screen.</p>
- </div>
- <div class="so-android depois">
-  <a class="bt instalar" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/br.estadodecaos.jogo"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
-  <p class="como pt">Aceite o convite e baixe pela Play Store. Ainda não entrou no grupo? <a href="https://groups.google.com/g/muvuca-games-testers" target="_blank" rel="noopener">Entre aqui primeiro</a>.</p>
-  <p class="como en">Accept the invite and download it from the Play Store. Not in the group yet? <a href="https://groups.google.com/g/muvuca-games-testers" target="_blank" rel="noopener">Join it first</a>.</p>
+ <div class="so-android">
+  <a class="bt instalar" target="_blank" rel="noopener" href="https://accounts.google.com/ServiceLogin?passive=true&amp;continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fmuvuca-games-testers"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
  </div>
  <div class="so-iphone">
   <a class="bt instalar ios-bt" target="_blank" rel="noopener"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
@@ -201,23 +191,16 @@ footer p{flex:1 1 260px;font-size:16px}
  <h2><span class="pt">Como jogar agora</span><span class="en">How to play now</span></h2>
  <p class="intro pt">O jogo ainda não foi lançado, mas você já pode baixar.</p><p class="intro en">The game has not launched yet, but you can already get it.</p>
  <div class="aparelho" role="group" aria-label="Celular / Phone"><button data-a="android">Android</button><button data-a="iphone">iPhone</button></div>
- <div class="so-android antes">
-  <a class="bt instalar grupo" target="_blank" rel="noopener" href="https://groups.google.com/g/muvuca-games-testers"><span class="pt">1. Entre no grupo</span><span class="en">1. Join the group</span></a>
-  <p class="como pt">Toque em <b>Participar do grupo</b> e, na mesma tela, em <b>INSTALE AQUI</b>.</p>
-  <p class="como en">Tap <b>Join group</b>, then <b>INSTALL HERE</b> on the same screen.</p>
- </div>
- <div class="so-android depois">
-  <a class="bt instalar" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/br.estadodecaos.jogo"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
-  <p class="como pt">Aceite o convite e baixe pela Play Store. Ainda não entrou no grupo? <a href="https://groups.google.com/g/muvuca-games-testers" target="_blank" rel="noopener">Entre aqui primeiro</a>.</p>
-  <p class="como en">Accept the invite and download it from the Play Store. Not in the group yet? <a href="https://groups.google.com/g/muvuca-games-testers" target="_blank" rel="noopener">Join it first</a>.</p>
+ <div class="so-android">
+  <a class="bt instalar" target="_blank" rel="noopener" href="https://accounts.google.com/ServiceLogin?passive=true&amp;continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fmuvuca-games-testers"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
  </div>
  <div class="so-iphone">
   <a class="bt instalar ios-bt" target="_blank" rel="noopener"><span class="pt">Instale aqui</span><span class="en">Install here</span></a>
   <p class="como pt">O jogo abre no TestFlight, o aplicativo da Apple para testes. Se você ainda não tem, ele pede para instalar.</p>
   <p class="como en">The game opens in TestFlight, Apple's app for testing. If you don't have it yet, you'll be asked to install it.</p>
  </div>
- <p class="ajuda so-android pt"><b>Não abriu?</b> Use no navegador a mesma conta da Play Store. Se acabou de entrar no grupo, espere alguns minutos e tente de novo. O jogo tem cerca de 500 MB, então use o Wi-Fi. Ninguém do grupo vê o seu <span style="white-space:nowrap">e-mail</span>, só quem faz o jogo.</p>
- <p class="ajuda so-android en"><b>Not working?</b> Use the same account in your browser and your Play Store. If you just joined the group, wait a few minutes and try again. The game is about 500 MB, so use Wi-Fi. Other members can't see your email, only the developer can.</p>
+ <p class="ajuda so-android pt"><b>Já entrou no grupo?</b> <a href="https://play.google.com/apps/testing/br.estadodecaos.jogo" target="_blank" rel="noopener">Instale pela Play Store</a>. Use no navegador a mesma conta da Play Store. Se acabou de entrar no grupo, espere alguns minutos e tente de novo. O jogo tem cerca de 500 MB, então use o Wi-Fi. Ninguém do grupo vê o seu <span style="white-space:nowrap">e-mail</span>, só quem faz o jogo.</p>
+ <p class="ajuda so-android en"><b>Already in the group?</b> <a href="https://play.google.com/apps/testing/br.estadodecaos.jogo" target="_blank" rel="noopener">Install from the Play Store</a>. Use the same account in your browser and your Play Store. If you just joined the group, wait a few minutes and try again. The game is about 500 MB, so use Wi-Fi. Other members can't see your email, only the developer can.</p>
 </section>
 
 <section class="faixa pedido">
@@ -257,10 +240,6 @@ footer p{flex:1 1 260px;font-size:16px}
  const ap=a=>{h.dataset.ap=a;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a))};
  bs.forEach(b=>b.onclick=()=>ap(b.dataset.a));
  if(IPHONE){h.classList.add('tem-ios');document.querySelectorAll('.ios-bt').forEach(x=>x.href=IPHONE)}
- // Quem ja tocou em entrar no grupo encontra o INSTALE AQUI ao voltar.
- const entrou=()=>{h.dataset.entrou=1};
- try{if(localStorage.entrou)entrou()}catch{}
- document.querySelectorAll('.grupo').forEach(x=>x.onclick=()=>{try{localStorage.entrou=1}catch{}setTimeout(entrou,600)});
  ap(IPHONE&&/iPhone|iPad|iPod/.test(navigator.userAgent)?'iphone':'android');
 }
 </script>
