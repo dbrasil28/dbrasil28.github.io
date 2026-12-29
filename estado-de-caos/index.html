@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste o Brasil: Estado de Caos</title>
+<meta name="description" content="Jogo de ação contra hordas, feito no Brasil. Entre no teste fechado para Android: é grátis. / Brazilian horde survival game. Join the free Android closed test.">
+<meta property="og:title" content="Brasil: Estado de Caos | Teste no Android">
+<meta property="og:description" content="Entre no teste fechado. É grátis. / Join the free closed test.">
+<meta property="og:url" content="https://dbrasil28.github.io/estado-de-caos/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://dbrasil28.github.io/estado-de-caos/img/compartilhar.jpg">
+<link rel="icon" href="img/icone.webp">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(barlow500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(barlow700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--fundo:#141117;--texto:#f4f1f6;--tinta:#161210;--rosa:#ff2e93;--verde:#2bd94f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font:500 18px/1.5 Barlow,"Arial Narrow",sans-serif;overflow-x:clip}
+html[lang=en] .pt,html:not([lang=en]) .en{display:none!important}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,.bt{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.12;margin:0;text-transform:uppercase}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #2fd6f5;outline-offset:4px}
+.faixa{padding:clamp(48px,7vw,88px) max(20px,calc((100vw - 1140px)/2))}
+h2{display:inline-block;color:var(--tinta);font-size:clamp(30px,5vw,48px);background:url(img/painel_rosa.webp) 0 0/100% 100%;transform:rotate(-1.2deg);margin:0 0 28px -8px;padding:22px 38px 24px}
+h2.v{background-image:url(img/painel_verde.webp);transform:rotate(1deg)}
+.bt{display:inline-block;color:var(--tinta);text-decoration:none;text-align:center;font-size:25px;background:url(img/painel_amarelo.webp) 0 0/100% 100%;padding:18px 34px 20px;transition:transform .12s}
+.bt:hover{transform:scale(1.04) rotate(-1deg)}
+.bt:active{transform:scale(.97)}
+
+.topo{position:relative;min-height:min(100svh,860px);display:grid;align-items:center;overflow:hidden;background:#0c0a0e}
+.topo .arte{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;object-position:50% 16%}
+.topo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0a0e 42%,#0c0a0e00 66%)}
+.topo .dentro{position:relative;z-index:1;width:min(500px,100%)}
+.topo .logo{width:100%;margin:0 0 30px -8px}
+h1{font-size:clamp(36px,5.2vw,56px);color:var(--rosa)}
+.topo p{font-size:20px;margin:14px 0 22px;max-width:40ch}
+.topo p.min{font-size:16px;margin:16px 0 0;color:#cfc8d4}
+.lingua{position:absolute;z-index:2;top:14px;right:max(16px,calc((100vw - 1140px)/2));display:flex;background:#141117;border-radius:4px}
+.lingua button{font:700 16px Barlow,sans-serif;min-width:48px;min-height:44px;border:0;background:none;color:#cfc8d4;cursor:pointer}
+.lingua button[aria-pressed=true]{color:var(--verde);text-decoration:underline;text-underline-offset:5px}
+
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.passos li{color:var(--tinta);border:28px solid transparent;border-image:url(img/painel_papel.webp) 24 fill/28px stretch;padding:4px 14px 6px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.passos b.n{font:400 64px/1 Anton,Impact,sans-serif;color:#d3136f}
+.passos h3{font-size:27px}
+.passos .bt{margin:auto 0 0 -8px}
+.ajuda{margin-top:26px;max-width:70ch;color:#dcd6e0}
+.ajuda b{color:var(--verde)}
+
+.dupla{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center;background:#1e1a23}
+.dupla video{width:100%;aspect-ratio:9/16;background:#000}
+.dupla p{font-size:20px;max-width:52ch;margin-bottom:16px}
+
+.cartas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cartas figure{margin:0}
+.cartas img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+.cartas figcaption{padding-top:12px}
+.cartas h3{font-size:25px;color:var(--verde)}
+.chefes{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}
+.chefes h3{color:var(--rosa)}
+.telas{display:flex;gap:14px;overflow-x:auto;margin-top:44px;padding-bottom:10px;scroll-snap-type:x proximity}
+.telas img{flex:0 0 clamp(180px,18.6%,230px);width:0;aspect-ratio:9/16;scroll-snap-align:start}
+
+.pedido{background:#1e1a23}
+.pedido ul{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pedido h3{font-size:25px;color:var(--rosa);margin-bottom:6px}
+footer{background:#fdf6ec;color:var(--tinta);display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-block:22px!important}
+footer img{width:120px}
+footer p{flex:1 1 260px;font-size:16px}
+@media(max-width:820px){
+ .topo{min-height:0;display:block;padding-top:0}
+ .topo .arte{position:static;width:calc(100% + 40px);max-width:none;margin:0 -20px;height:min(58svh,480px)}
+ .topo::after{inset:0 0 auto;height:min(58svh,480px);background:linear-gradient(0deg,#0c0a0e,#0c0a0e00 45%)}
+ .topo .dentro{margin-top:-96px;width:auto;max-width:520px}
+ .topo .logo{width:calc(100% + 16px);max-width:none;margin-bottom:22px}
+ .passos,.pedido ul,.dupla{grid-template-columns:minmax(0,1fr)}
+ .dupla video{max-width:340px;margin:auto}
+ .cartas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chefes figure:last-child{grid-column:1/-1}
+ .topo .dentro .bt{display:block;font-size:28px;padding-block:22px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topo faixa">
+ <div class="lingua" role="group" aria-label="Idioma / Language"><button id="lg-pt" data-l="pt-BR">PT</button><button id="lg-en" data-l="en">EN</button></div>
+ <img class="arte" src="img/soco.webp" alt="">
+ <div class="dentro">
+  <img class="logo" src="img/logo.webp" width="1080" height="500" alt="Brasil: Estado de Caos">
+  <h1><span class="pt">Jogue antes de todo mundo</span><span class="en">Play it before everyone else</span></h1>
+  <p class="pt">Ele só queria tomar um açaí na praia. O país inteiro virou zumbi. Agora é ele contra a horda.</p>
+  <p class="en">All he wanted was açaí on the beach. Then the whole country turned into zombies. Now it's him against the horde.</p>
+  <a class="bt" href="#entrar"><span class="pt">Quero testar</span><span class="en">Join the test</span></a>
+  <p class="min pt">Grátis, para Android 7 ou mais novo. Jogo violento, para maiores de 16 anos.</p>
+  <p class="min en">Free, for Android 7 or newer. Violent game, for mature players. The game is in Portuguese for now.</p>
+ </div>
+</header>
+
+<main>
+<section class="faixa" id="entrar">
+ <h2><span class="pt">Entre em 3 toques</span><span class="en">Join in 3 taps</span></h2>
+ <ol class="passos">
+  <li><b class="n">1</b><h3><span class="pt">Entre no grupo</span><span class="en">Join the group</span></h3>
+   <p class="pt">É ele que libera o seu acesso. Use a mesma conta Google da sua Play Store. Ninguém do grupo vê o seu <span style="white-space:nowrap">e-mail</span>, só quem faz o jogo.</p>
+   <p class="en">This unlocks your access. Use the same Google account as your Play Store. Other members can't see your email, only the developer can.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://groups.google.com/g/muvuca-games-testers"><span class="pt">Entrar no grupo</span><span class="en">Join the group</span></a></li>
+  <li><b class="n">2</b><h3><span class="pt">Aceite o teste</span><span class="en">Accept the test</span></h3>
+   <p class="pt">Abra a página do Google e toque no botão para virar testador.</p>
+   <p class="en">Open the Google page and tap the button to become a tester.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/br.estadodecaos.jogo"><span class="pt">Aceitar o teste</span><span class="en">Accept the test</span></a></li>
+  <li><b class="n">3</b><h3><span class="pt">Baixe o jogo</span><span class="en">Get the game</span></h3>
+   <p class="pt">Ele instala pela Play Store, como qualquer outro. São cerca de 500 MB: use o Wi-Fi.</p>
+   <p class="en">It installs from the Play Store like any other game. It's about 500 MB, so use Wi-Fi.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=br.estadodecaos.jogo"><span class="pt">Baixar o jogo</span><span class="en">Get the game</span></a></li>
+ </ol>
+ <p class="ajuda pt"><b>Não abriu?</b> Confira se a conta do navegador é a mesma da Play Store. Se você acabou de entrar no grupo, espere alguns minutos e tente de novo. Se abriu esta página dentro de outro aplicativo, abra no Chrome.</p>
+ <p class="ajuda en"><b>Not working?</b> Check that your browser and your Play Store use the same account. If you just joined the group, wait a few minutes and try again. If you opened this page inside another app, open it in Chrome.</p>
+</section>
+
+<section class="faixa dupla">
+ <video id="trailer" controls playsinline preload="none" poster="img/trailer_capa.webp"></video>
+ <div>
+  <h2 class="v"><span class="pt">Um contra o país</span><span class="en">One against a country</span></h2>
+  <div class="pt"><p>Brasil: Estado de Caos é um jogo de ação e sobrevivência contra hordas. A cada partida você monta um arsenal novo com o que a rua oferece, e a horda só cresce.</p><p>Tem orla, favela, estrada e cidade grande, cada uma com os seus chefes.</p><p>É difícil. É de propósito.</p></div>
+  <div class="en"><p>Brasil: Estado de Caos is an action roguelite about surviving hordes. Every run you build a new arsenal from whatever the street has to offer, and the horde keeps growing.</p><p>Fight through the beachfront, the favela, the highway and the big city, each with its own bosses.</p><p>It's hard. On purpose.</p></div>
+ </div>
+</section>
+
+<section class="faixa">
+ <h2><span class="pt">Vale tudo na briga</span><span class="en">Anything is a weapon</span></h2>
+ <div class="cartas">
+  <figure><img loading="lazy" src="img/caramelo.webp" alt=""><figcaption><h3>Cachorro Caramelo</h3><p class="pt">O vira-lata morde por você.</p><p class="en">Brazil's favorite stray bites for you.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chinelo.webp" alt=""><figcaption><h3>Chinelo Voador</h3><p class="pt">A arma que toda mãe conhece.</p><p class="en">The flying flip-flop, every mom's weapon.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/mototaxi.webp" alt=""><figcaption><h3>Mototáxi Amigo</h3><p class="pt">Assobiou, ele atropela.</p><p class="en">Whistle and he runs them over.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/boleto.webp" alt=""><figcaption><h3>Boleto Atrasado</h3><p class="pt">Gira em volta de você e cobra de quem encosta.</p><p class="en">Overdue bills circle you and charge whoever gets close.</p></figcaption></figure>
+ </div>
+ <div class="telas" tabindex="0" role="group" aria-label="Imagens do jogo / Screenshots">
+  <img loading="lazy" src="img/jogo_orla.webp" alt=""><img loading="lazy" src="img/jogo_favela.webp" alt=""><img loading="lazy" src="img/jogo_estrada.webp" alt=""><img loading="lazy" src="img/jogo_selva.webp" alt=""><img loading="lazy" src="img/jogo_torre.webp" alt="">
+ </div>
+</section>
+
+<section class="faixa">
+ <h2><span class="pt">Os chefões</span><span class="en">The bosses</span></h2>
+ <div class="cartas chefes">
+  <figure><img loading="lazy" src="img/monstrao.webp" alt=""><figcaption><h3>Monstrão</h3><p class="pt">Vem na corrida e joga carro em você.</p><p class="en">Charges at you and throws cars.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_dj.webp" alt=""><figcaption><h3>DJ Pancadão</h3><p class="pt">No baile dele, o disco voa.</p><p class="en">At his party, the records fly.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_faccao.webp" alt=""><figcaption><h3>Chefe da Facção</h3><p class="pt">O dono do morro não divide nada.</p><p class="en">He runs the hill and shares nothing.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_pedagio.webp" alt=""><figcaption><h3>Dono do Pedágio</h3><p class="pt">Ninguém passa sem pagar.</p><p class="en">Nobody drives past without paying.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_greve.webp" alt=""><figcaption><h3>Chefe da Greve</h3><p class="pt">Parou a estrada e abriu o isopor.</p><p class="en">He shut down the highway and opened the cooler.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_capinha.webp" alt=""><figcaption><h3>O Rei da Capinha</h3><p class="pt">Capinha pra todo modelo. E na sua cara.</p><p class="en">A phone case for every model. And for your face.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_cartola.webp" alt=""><figcaption><h3>O Cartola</h3><p class="pt">No campo dele, a regra é dele.</p><p class="en">His field, his rules.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_influencer.webp" alt=""><figcaption><h3>A Influencer da Bet</h3><p class="pt">Gira a roleta. Você perde.</p><p class="en">She spins the wheel. You lose.</p></figcaption></figure>
+  <figure><img loading="lazy" src="img/chefe_banqueiro.webp" alt=""><figcaption><h3>O Banqueiro</h3><p class="pt">O último andar é dele. E o seu dinheiro também.</p><p class="en">The top floor is his. So is your money.</p></figcaption></figure>
+ </div>
+</section>
+
+<section class="faixa pedido">
+ <h2 class="v"><span class="pt">Como você ajuda</span><span class="en">How you help</span></h2>
+ <ul>
+  <li><h3><span class="pt">Fique 14 dias</span><span class="en">Stay for 14 days</span></h3><p class="pt">O Google só libera o lançamento com gente testando 14 dias seguidos. Não saia do teste antes disso.</p><p class="en">Google only allows a launch after 14 days in a row of testing. Please don't leave the test before that.</p></li>
+  <li><h3><span class="pt">Jogue de verdade</span><span class="en">Really play it</span></h3><p class="pt">Abra mais de uma vez, chegue até onde der e aceite as atualizações.</p><p class="en">Open it more than once, get as far as you can and install the updates.</p></li>
+  <li><h3><span class="pt">Conte o que achou</span><span class="en">Tell us what you think</span></h3><p class="pt">Na página do jogo na Play Store, deixe o seu comentário. No teste ele é privado: só quem faz o jogo lê.</p><p class="en">Leave feedback on the game's Play Store page. During the test it's private: only the developer reads it.</p></li>
+ </ul>
+ <a class="bt" href="#entrar"><span class="pt">Quero testar</span><span class="en">Join the test</span></a>
+</section>
+</main>
+
+<footer class="faixa">
+ <img src="img/muvuca.webp" alt="Muvuca Games">
+ <p class="pt">Um jogo da Muvuca Games. Sátira: nomes, pessoas e lugares são fictícios. <a href="https://sites.google.com/view/estado-de-caos-privacidade">Política de privacidade</a></p>
+ <p class="en">A game by Muvuca Games. Satire: all names, people and places are fictional. <a href="https://sites.google.com/view/estado-de-caos-privacidade">Privacy policy</a></p>
+</footer>
+<script>
+{
+ const bts=[...document.querySelectorAll('.lingua button')],v=document.getElementById('trailer');
+ const troca=l=>{
+  document.documentElement.lang=l;
+  document.title=l==='en'?'Test Brasil: Estado de Caos':'Teste o Brasil: Estado de Caos';
+  bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  v.src=l==='en'?'trailer_ingles.mp4':'trailer_portugues.mp4';
+ };
+ bts.forEach(b=>b.onclick=()=>troca(b.dataset.l));
+ const p=new URLSearchParams(location.search).get('lang')||navigator.language||'pt';
+ troca(p.toLowerCase().startsWith('pt')?'pt-BR':'en');
+}
+</script>
+</body>
+</html>
