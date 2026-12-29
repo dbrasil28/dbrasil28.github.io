@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Brasil: Estado de Caos</title>
+<link rel="icon" href="../img/icone.webp">
+<style>
+@font-face{font-family:Anton;src:url(../anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(../barlow500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(../barlow700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#141117;color:#f4f1f6;font:500 19px/1.5 Barlow,"Arial Narrow",sans-serif}
+main{max-width:480px;margin:auto;padding:24px 20px 48px}
+.logo{display:block;width:100%;height:auto;margin-bottom:26px}
+h1{display:inline-block;font:400 34px/1.12 Anton,Impact,sans-serif;text-transform:uppercase;color:#161210;background:url(../img/painel_rosa.webp) 0 0/100% 100%;transform:rotate(-1.2deg);margin:0 0 18px -6px;padding:16px 30px 18px}
+p{margin:0 0 16px}ol{margin:0 0 20px;padding-left:24px}li{margin-bottom:10px}
+label{display:block;font-weight:700;margin-bottom:6px}
+textarea{width:100%;min-height:130px;border:0;border-radius:0;padding:12px 14px;font:500 18px/1.4 Barlow,sans-serif;background:#fff;color:#161210;margin-bottom:14px}
+.bt{display:block;width:100%;border:0;cursor:pointer;text-align:center;text-decoration:none;color:#161210;font:400 28px/1.12 Anton,Impact,sans-serif;text-transform:uppercase;background:url(../img/painel_amarelo.webp) 0 0/100% 100%;padding:18px 24px 20px;margin-bottom:26px}
+.bt:disabled{opacity:.55}
+.erro{color:#ff8a8a;font-weight:700}
+:focus-visible{outline:3px solid #2fd6f5;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<img class="logo" src="../img/logo.webp" width="1080" height="500" alt="Brasil: Estado de Caos">
+<h1 id="t"></h1>
+<div id="ajuda" hidden><ol id="passos"></ol><a class="bt" id="instalar" href="https://play.google.com/apps/testing/br.estadodecaos.jogo"></a></div>
+<p id="m" role="status"></p>
+<form id="f" hidden><label for="x" id="r"></label><textarea id="x" maxlength="1500"></textarea><button class="bt" id="b"></button></form>
+<p class="erro" id="e" role="alert" hidden></p><button class="bt" id="d" hidden></button>
+</main>
+<script>
+const URL_CAD='https://script.google.com/macros/s/AKfycbwE9WmL_o5GR6vjDBwuIEbIz2tD_Lur0hBPBHKYVJzso2wezgfGY3DCumBKB-DAYHC8NQ/exec';
+const T={pt:{
+ sim:['Boa!','Anotado. Bom jogo!'],nao:['Vamos resolver',''],opiniao:['Sua opinião',''],sair:['Pronto','Você não recebe mais e-mails do jogo.'],nada:['Link incompleto','Abra de novo pelo botão do e-mail.'],
+ passos:['Abra o link no celular Android, no Chrome.','Use a mesma conta Google do cadastro, no Chrome e na Play Store.','Aceite o convite e depois toque para baixar na Play Store.','O jogo tem cerca de 500 MB. Use o Wi-Fi e veja se há espaço no celular.'],
+ instalar:'Tentar de novo',rnao:'Ainda não deu? O que aparece na tela?',ropiniao:'O que você gostou e o que atrapalhou?',b:'Enviar',ok:'Recebido. Obrigado!',falha:'Não deu certo. Tente de novo.',d:'Tentar de novo',esp:'Só um instante…'},
+en:{
+ sim:['Great!','Got it. Have fun!'],nao:["Let's fix it",''],opiniao:['Your opinion',''],sair:['Done','You will not get any more emails about the game.'],nada:['Incomplete link','Open it again from the button in the email.'],
+ passos:['Open the link on your Android phone, in Chrome.','Use the same Google account you signed up with, in Chrome and in the Play Store.','Accept the invite, then tap to download from the Play Store.','The game is about 500 MB. Use Wi-Fi and check that your phone has enough space.'],
+ instalar:'Try again',rnao:'Still not working? What do you see on the screen?',ropiniao:'What did you like, and what got in your way?',b:'Send',ok:'Received. Thank you!',falha:'Something went wrong. Try again.',d:'Try again',esp:'One moment…'}};
+const q=new URLSearchParams(location.hash.slice(1)),l=q.get('l')==='en'?'en':'pt',c=q.get('c')||'',t=T[l],$=i=>document.getElementById(i);
+const r=/^[0-9a-f-]{36}$/.test(c)&&['sim','nao','opiniao','sair'].includes(q.get('r'))?q.get('r'):'nada';
+document.documentElement.lang=l==='en'?'en':'pt-BR';
+$('t').textContent=t[r][0];$('b').textContent=t.b;$('d').textContent=t.d;$('e').textContent=t.falha;$('instalar').textContent=t.instalar;
+const manda=async d=>{try{return (await(await fetch(URL_CAD,{method:'POST',body:JSON.stringify({acao:'resposta',codigo:c,...d})})).json()).ok}catch(_){return false}};
+// sim, nao e sair ficam anotados ao abrir a pagina; a ajuda aparece mesmo se o envio falhar
+const anota=async()=>{$('e').hidden=$('d').hidden=true;$('m').textContent=r==='nao'?'':t.esp;const ok=await manda({resposta:r});$('m').textContent=ok?t[r][1]:'';if(!ok&&r!=='nao')$('e').hidden=$('d').hidden=false};
+if(r==='nada')$('m').textContent=t.nada[1];
+if(r==='nao'){t.passos.forEach(p=>$('passos').append(Object.assign(document.createElement('li'),{textContent:p})));$('ajuda').hidden=false}
+if(r==='nao'||r==='opiniao'){$('r').textContent=t['r'+r];$('f').hidden=false}
+if(['sim','nao','sair'].includes(r))anota();
+$('d').onclick=anota;
+$('f').onsubmit=async ev=>{ev.preventDefault();const texto=$('x').value.trim();if(!texto){$('x').focus();return}
+ $('b').disabled=true;$('e').hidden=true;const ok=await manda({resposta:'texto',texto});$('b').disabled=false;
+ if(ok){$('f').hidden=true;$('m').textContent=t.ok}else $('e').hidden=false};
+</script></body></html>
